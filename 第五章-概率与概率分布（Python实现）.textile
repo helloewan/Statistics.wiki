@@ -1,0 +1,93 @@
+import numpy as np
+import scipy.stats as stats
+import matplotlib.pyplot as plt
+
+# 实现 bernoulli 分布
+# 伯努利分布亦称“零一分布”、“两点分布”，一
+# 个非常简单的试验是只有两个可能结果的试验，比如正面或反面，成功或失败，有缺陷或没有缺陷，病人康复或未康复。
+# 伯努利分布是一个离散型机率分布，是N=1时二项分布的特殊情况。
+X1 = np.arange(0, 2, 1)
+print(X1)
+p1 = 0.5
+pList = stats.bernoulli.pmf(X1, p1)
+print(pList)
+
+plt.plot(X1, pList, marker='o', linestyle='None')
+plt.vlines(X1, 0, pList)
+plt.xlabel('random variables')
+plt.ylabel('p')
+plt.title('bernoulli distribution')
+plt.show()
+
+# 实现 二项分布 binom distribution
+# 二项分布就是重复n次独立的伯努利试验。
+# 在每次试验中只有两种可能的结果，而且两种结果发生与否互相对立，并且相互独立，与其它各次试验结果无关，
+# 事件发生与否的概率在每一次独立试验中都保持不变，则这一系列试验总称为n重伯努利实验，当试验次数为1时，二项分布服从0-1分布。
+n2 = 5;
+X2 = np.arange(1, n2 + 1, 1)
+print(X2)
+p2 = 0.5
+pList2 = stats.binom.pmf(X2, n2, p2)
+print(pList2)
+
+plt.plot(X2, pList2, marker='o', linestyle='None')
+plt.vlines(X2, 0, pList2)
+plt.xlabel('random variables')
+plt.ylabel('p')
+plt.title('binom distribution')
+plt.show()
+
+# 几何分布
+# 几何分布的定义是：在n次伯努利试验中，试验k次才得到第一次成功的机率。详细地说，是：前k-1次皆失败，第k次成功的概率。
+# 案例：连续玩5次抛硬币游戏，第N次才出现正面朝上
+n3 = 20
+p3 = 0.5
+X3 = np.arange(1, n3 + 1, 1)
+print(X3)
+pList3 = stats.geom.pmf(X3, p3)
+print(pList3)
+
+plt.plot(X3, pList3, marker='o', linestyle='None')
+plt.vlines(X3, 0, pList3)
+plt.xlabel('random variables')
+plt.ylabel('p')
+plt.title('geom distribution')
+plt.show()
+
+# 泊松分布
+# 泊松分布描述的是已知一段时间内事件发生的平均数，求某个时间内发生的概率。
+# 泊松分布适合于描述单位时间（或空间）内随机事件发生的次数。
+# 如某一服务设施在一定时间内到达的人数，电话交换机接到呼叫的次数，汽车站台的候客人数，
+# 机器出现的故障数，自然灾害发生的次数，一块产品上的缺陷数，显微镜下单位分区内的细菌分布数等等。
+#
+# 案例：已知某路口发生事故的比率是每天2次，那么在此处一天内发生k次事故的概率是多少？
+
+mu = 2  # 平均每天发生2次事故
+k = 10  # 每天发生10次事故
+X4 = np.arange(0, k + 1, 1)
+
+pList4 = stats.poisson.pmf(X4, mu)
+plt.plot(X4, pList4, marker='o', linestyle='None')
+plt.vlines(X4, 0, pList4)
+plt.xlabel('random variables')
+plt.ylabel('p')
+plt.title('poisson distribution')
+plt.show()
+
+# 正态分布又名高斯分布，属于连续概率分布，
+# 正态曲线呈钟型，两头低，中间高，左右对称因其曲线呈钟形，因此人们又经常称之为钟形曲线。
+# 若随机变量X服从一个数学期望为μ、方差为σ^2的正态分布，记为N(μ，σ^2)。
+# 其概率密度函数为正态分布的期望值μ决定了其位置，其标准差σ决定了分布的幅度。
+# 当平均值 = 0,标准差 = 1时的正态分布是标准正态分布。
+
+mu1 = 0
+sigma = 1
+X5 = np.arange(-5, 5, 0.01)
+pList5 = stats.norm.pdf(X5, mu1, sigma)
+
+plt.plot(X5, pList5)
+# plt.vlines(X5, 0, pList5)
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title('normal distribution')
+plt.show()
